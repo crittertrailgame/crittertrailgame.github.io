@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Critter Trail</title>
+  <meta name="description" content="Official Critter Trail website. Discover magical critters, merge charming items, and explore whimsical territories." />
+  <style>
+    :root{
+      --bg:#071a17;
+      --panel:#102824;
+      --panel-2:#173730;
+      --gold:#f4d27a;
+      --gold-deep:#bb8d2f;
+      --leaf:#79d37b;
+      --leaf-dark:#317c4a;
+      --aqua:#79d9f2;
+      --text:#f7f2e7;
+      --muted:#d8cfbf;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:22px;
+      --max:1180px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family: Georgia, "Trebuchet MS", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, rgba(90,170,120,.15), transparent 30%),
+        linear-gradient(180deg, #0b201c 0%, #081613 100%);
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background:rgba(8, 22, 19, .82);
+      border-bottom:1px solid rgba(244,210,122,.18);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:76px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:bold;
+      letter-spacing:.5px;
+    }
+
+    .brand img{
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      box-shadow:var(--shadow);
+    }
+
+    .brand span{
+      font-size:1.2rem;
+      color:var(--gold);
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      align-items:center;
+      justify-content:flex-end;
+      font-size:.98rem;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      transition:.2s ease;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:bold;
+      border:2px solid transparent;
+      transition:.2s ease;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary{
+      background:linear-gradient(180deg, #f6df93, #d9a83e);
+      color:#3a2400;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.03);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.13);
+      color:var(--text);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.1);
+    }
+
+    .hero{
+      padding:72px 0 52px;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns:1.25fr 1fr;
+      gap:36px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:14px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(121, 211, 123, .14);
+      color:#baf5b8;
+      border:1px solid rgba(121, 211, 123, .28);
+      font-size:.95rem;
+      font-weight:bold;
+    }
+
+    h1,h2,h3{
+      line-height:1.15;
+      margin:0 0 14px;
+    }
+
+    h1{
+      font-size:clamp(2.3rem, 5vw, 4.4rem);
+      color:var(--gold);
+      text-shadow:0 3px 10px rgba(0,0,0,.25);
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.08rem;
+      max-width:650px;
+      margin:0 0 24px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:24px;
+    }
+
+    .hero-note{
+      color:#d6efd9;
+      font-size:.98rem;
+    }
+
+    .hero-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(23,55,48,.95), rgba(10,27,23,.95));
+      border:1px solid rgba(244,210,122,.2);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -50px -60px auto;
+      width:180px;
+      height:180px;
+      background:radial-gradient(circle, rgba(121,217,242,.22), transparent 70%);
+      pointer-events:none;
+    }
+
+    .hero-art{
+      max-height:620px;
+      width:auto;
+      margin:0 auto;
+      filter:drop-shadow(0 15px 20px rgba(0,0,0,.3));
+    }
+
+    .section{
+      padding:42px 0;
+    }
+
+    .section-title{
+      font-size:clamp(1.9rem, 3vw, 3rem);
+      color:var(--gold);
+      margin-bottom:10px;
+    }
+
+    .section-sub{
+      color:var(--muted);
+      max-width:780px;
+      margin-bottom:28px;
+    }
+
+    .grid{
+      display:grid;
+      gap:22px;
+    }
+
+    .features{
+      grid-template-columns:repeat(3, 1fr);
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(20,45,39,.95), rgba(13,28,24,.95));
+      border:1px solid rgba(244,210,122,.15);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h3{
+      color:#ffe9a7;
+      margin-bottom:10px;
+      font-size:1.25rem;
+    }
+
+    .card p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .image-frame{
+      overflow:hidden;
+      border-radius:24px;
+      border:1px solid rgba(244,210,122,.2);
+      box-shadow:var(--shadow);
+      background:#0e241f;
+    }
+
+    .image-frame img{
+      width:100%;
+      height:auto;
+    }
+
+    .territories{
+      grid-template-columns:1fr 1fr;
+    }
+
+    .territory{
+      background:linear-gradient(180deg, rgba(20,45,39,.95), rgba(13,28,24,.95));
+      border:1px solid rgba(244,210,122,.15);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .territory .content{
+      padding:20px;
+    }
+
+    .territory h3{
+      color:#ffe9a7;
+      margin-bottom:8px;
+    }
+
+    .territory p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    .gallery{
+      grid-template-columns:repeat(3, 1fr);
+    }
+
+    .gallery .image-frame{
+      background:#102824;
+    }
+
+    .highlight{
+      background:
+        radial-gradient(circle at top right, rgba(121,217,242,.18), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(121,211,123,.14), transparent 24%),
+        linear-gradient(180deg, rgba(25,58,50,.96), rgba(10,23,21,.98));
+      border:1px solid rgba(244,210,122,.18);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .highlight h3{
+      color:var(--gold);
+      font-size:1.7rem;
+      margin-bottom:12px;
+    }
+
+    .highlight p{
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+
+    .contact-box{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .contact-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:10px;
+      color:var(--muted);
+    }
+
+    .contact-list strong{
+      color:var(--gold);
+    }
+
+    footer{
+      padding:28px 0 40px;
+      color:#c8c1b1;
+      font-size:.95rem;
+      text-align:center;
+    }
+
+    .tiny{
+      font-size:.92rem;
+      color:#cfc5b0;
+    }
+
+    .divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(244,210,122,.22), transparent);
+      margin:18px 0 0;
+    }
+
+    @media (max-width: 980px){
+      .hero-wrap,
+      .split,
+      .contact-box,
+      .territories,
+      .features,
+      .gallery{
+        grid-template-columns:1fr;
+      }
+
+      .nav{
+        align-items:flex-start;
+        padding:12px 0;
+      }
+
+      .nav{
+        flex-direction:column;
+      }
+
+      .nav-links{
+        justify-content:flex-start;
+      }
+
+      .hero{
+        padding-top:44px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .container{
+        width:min(var(--max), calc(100% - 20px));
+      }
+
+      .card,
+      .highlight,
+      .hero-card{
+        padding:18px;
+      }
+
+      .btn{
+        width:100%;
+        text-align:center;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="Critter Trail logo">
+        <span>Critter Trail</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#critters">Critters</a>
+        <a href="#territories">Territories</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.justdasia.crittertrail" target="_blank">Play on Google Play</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <div class="eyebrow">Official Critter Trail Website</div>
+          <h1>Discover magical critters and grow your trail.</h1>
+          <p>
+            Critter Trail is a cozy merge adventure where charming items drop into a glass jar,
+            matching pieces evolve into new discoveries, and adorable creatures grow from egg to
+            mythical companions. Journey through enchanting territories, complete trail goals, and
+            build your critter collection one magical merge at a time.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.justdasia.crittertrail" target="_blank">Download on Google Play</a>
+            <a class="btn btn-secondary" href="#critters">Meet the Critters</a>
+          </div>
+
+          <div class="hero-note">
+            Featuring cozy progression, collectible critters, magical territories, and satisfying merge gameplay.
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img class="hero-art" src="springlet-mythical.png" alt="Mythical Springlet artwork">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">A cozy merge adventure</h2>
+        <p class="section-sub">
+          Help your critters grow by merging items, completing stage goals, and unlocking delightful new companions.
+          Each territory has its own item chain, visual theme, and critter discoveries to collect.
+        </p>
+
+        <div class="grid features">
+          <div class="card">
+            <h3>Merge & Discover</h3>
+            <p>Drop items into the jar, combine matching pieces, and progress through evolving item chains full of charm and surprise.</p>
+          </div>
+          <div class="card">
+            <h3>Grow Your Critters</h3>
+            <p>Guide each creature through multiple growth stages as you work toward new eggs, new forms, and special mythical rewards.</p>
+          </div>
+          <div class="card">
+            <h3>Collect the World</h3>
+            <p>Explore magical regions like Whispering Willows and Enchanted Cove while expanding your field guide and collection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="critters" class="section">
+      <div class="container">
+        <h2 class="section-title">Meet the Critters</h2>
+        <p class="section-sub">
+          Critter Trail is filled with whimsical companions, each with their own personality, look, and magical flavor.
+          Springlet leads the way, but there are many more waiting to be discovered.
+        </p>
+
+        <div class="split">
+          <div class="image-frame">
+            <img src="field-guide-springlet.png" alt="Springlet field guide page">
+          </div>
+
+          <div class="highlight">
+            <h3>Featured Critter: Springlet</h3>
+            <p>
+              Springlet is a playful forest spirit and one of the signature faces of Critter Trail.
+              From its early stages to its stunning mythical form, Springlet represents the warm,
+              magical heart of the game.
+            </p>
+            <p>
+              Along the way, you’ll also meet critters like Berrix, Bloomkin, GroveHeart, Leafling,
+              LumenJaw, Morella, Pebblow, Puffuff, Ripplecrest, GlowGulper, Shellora, and more.
+            </p>
+            <a class="btn btn-secondary" href="#screenshots">See More Screenshots</a>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid gallery" style="margin-top:24px;">
+          <div class="image-frame">
+            <img src="collection-willows-1.png" alt="Whispering Willows critter collection row one">
+          </div>
+          <div class="image-frame">
+            <img src="collection-willows-2.png" alt="Whispering Willows critter collection row two">
+          </div>
+          <div class="image-frame">
+            <img src="collection-cove.png" alt="Enchanted Cove critter collection">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="territories" class="section">
+      <div class="container">
+        <h2 class="section-title">Explore magical territories</h2>
+        <p class="section-sub">
+          Each territory brings its own colors, critters, and merge chain. From glowing forests to moonlit waters,
+          every journey feels distinct and full of discovery.
+        </p>
+
+        <div class="grid territories">
+          <article class="territory">
+            <div class="image-frame">
+              <img src="gameplay-willows.png" alt="Whispering Willows gameplay screenshot">
+            </div>
+            <div class="content">
+              <h3>Whispering Willows</h3>
+              <p>
+                A cozy forest realm filled with soft lights, woodland charm, and adorable critters.
+                Merge your way through nature-inspired item chains while helping Springlet grow.
+              </p>
+            </div>
+          </article>
+
+          <article class="territory">
+            <div class="image-frame">
+              <img src="gameplay-cove.png" alt="Enchanted Cove gameplay screenshot">
+            </div>
+            <div class="content">
+              <h3>Enchanted Cove</h3>
+              <p>
+                Dive into a luminous waterside world with coral-inspired items, aquatic critters,
+                and a soothing magical atmosphere.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <h2 class="section-title">Game screenshots</h2>
+        <p class="section-sub">
+          Take a closer look at the field guide, collectible critters, and the cozy merge gameplay that defines Critter Trail.
+        </p>
+
+        <div class="grid gallery">
+          <div class="image-frame">
+            <img src="field-guide-springlet.png" alt="Springlet field guide screenshot">
+          </div>
+          <div class="image-frame">
+            <img src="gameplay-willows.png" alt="Forest gameplay screenshot">
+          </div>
+          <div class="image-frame">
+            <img src="gameplay-cove.png" alt="Cove gameplay screenshot">
+          </div>
+          <div class="image-frame">
+            <img src="collection-willows-1.png" alt="Critter collection screenshot 1">
+          </div>
+          <div class="image-frame">
+            <img src="collection-willows-2.png" alt="Critter collection screenshot 2">
+          </div>
+          <div class="image-frame">
+            <img src="collection-cove.png" alt="Critter collection screenshot 3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="highlight contact-box">
+          <div>
+            <h3>Stay connected with Critter Trail</h3>
+            <p>
+              Thank you for visiting the official Critter Trail website. Whether you're a player, a tester,
+              or simply curious about the game, I’m so glad you’re here.
+            </p>
+            <p class="tiny">
+              Critter Trail is an indie project built with a love for magical creatures, cozy progression,
+              and heartfelt game design.
+            </p>
+          </div>
+
+          <div>
+            <ul class="contact-list">
+              <li><strong>Developer:</strong> Dasia Zureich</li>
+              <li><strong>Email:</strong> <a href="mailto:crittertrailgame@gmail.com">crittertrailgame@gmail.com</a></li>
+              <li><strong>Website:</strong> <a href="https://crittertrailgame.github.io/" target="_blank">crittertrailgame.github.io</a></li>
+              <li><strong>Google Play:</strong> <a href="https://play.google.com/store/apps/details?id=com.justdasia.crittertrail" target="_blank">View the store page</a></li>
+            </ul>
+
+            <div style="margin-top:18px;">
+              <a class="btn btn-primary" href="mailto:crittertrailgame@gmail.com">Contact Developer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Critter Trail • Official website • Created by Dasia Zureich
+    </div>
+  </footer>
+
+</body>
+</html>
